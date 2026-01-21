@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:NewsAPP"
+             xmlns:models="clr-namespace:NewsAPP.Models"
+             x:Class="NewsAPP.MainPage"
+             BackgroundColor="#F0F0F0">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+
+        <VerticalStackLayout Grid.Row="0" Padding="20" Spacing="10" BackgroundColor="White">
+            <Label Text="News App" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+            <Button Text="Fetch Top News" Clicked="OnFetchClicked" BackgroundColor="#512BD4" TextColor="White"/>
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="5">
+                <Entry x:Name="SearchEntry" Placeholder="Keyword..." Grid.Column="0"/>
+                <Button Text="Search" Clicked="OnSearchClicked" Grid.Column="1"/>
+            </Grid>
+
+            <Grid ColumnDefinitions="*, Auto" ColumnSpacing="5">
+                <Entry x:Name="FindEntry" Placeholder="Local Filter..." Grid.Column="0"/>
+                <Button Text="Find" Clicked="OnFindClicked" Grid.Column="1"/>
+            </Grid>
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="NewsList" Grid.Row="2" Margin="10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Article">
+                    <Border Margin="0,5" Padding="10" StrokeShape="RoundRectangle 10" StrokeThickness="0" BackgroundColor="White">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16"/>
+                            <Label Text="{Binding Source.Name}" TextColor="Gray" FontSize="12"/>
+                            <Label Text="{Binding Description}" FontSize="14"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
